@@ -22,10 +22,7 @@ exports.config = {
   // The path of the spec files will be resolved relative from the directory of
   // of the config file unless it's absolute.
   //
-  specs: [
-    // ToDo: define location for spec files here
-    './specs/**/*.spec.js',
-  ],
+  specs: ['../tests/specs/*.spec.js'],
   // Patterns to exclude.
   exclude: [
     // 'path/to/excluded/files'
@@ -141,7 +138,7 @@ exports.config = {
     [
       'allure',
       {
-        outputDir: 'allure-results',
+        outputDir: './reports/allure-results',
         disableWebdriverStepsReporting: true,
         disableWebdriverScreenshotsReporting: false,
       },
@@ -253,7 +250,7 @@ exports.config = {
     if (result.error) {
       const date = new Date().toLocaleTimeString().replace(/:/g, '-');
       const filename = `${date}_${browser.capabilities.browserName}_${test.title}.png`;
-      const dirPath = './screenshots/';
+      const dirPath = './reports/screenshots/';
       if (!existsSync(dirPath)) {
         mkdirSync(dirPath, {
           recursive: true,

@@ -1,8 +1,4 @@
 node_modules/
-coverage/
-mochawesome-report/
-allure-report/
-allure-results/
-screenshots/
+reports/
 .env
 .env.example
