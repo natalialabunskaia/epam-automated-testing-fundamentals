@@ -138,7 +138,7 @@ exports.config = {
     [
       'allure',
       {
-        outputDir: './reports/allure-results',
+        outputDir: './src/reports/allure-results',
         disableWebdriverStepsReporting: true,
         disableWebdriverScreenshotsReporting: false,
       },
@@ -250,7 +250,7 @@ exports.config = {
     if (result.error) {
       const date = new Date().toLocaleTimeString().replace(/:/g, '-');
       const filename = `${date}_${browser.capabilities.browserName}_${test.title}.png`;
-      const dirPath = './reports/screenshots/';
+      const dirPath = './src/reports/screenshots/';
       if (!existsSync(dirPath)) {
         mkdirSync(dirPath, {
           recursive: true,

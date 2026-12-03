@@ -1,0 +1,7 @@
+{
+  "spec": "src/tests/numbers-validator/**/*.spec.js",
+  "reporter": "mochawesome",  
+  "reporter-option": [
+    "reportDir=src/reports/mochawesome-report"
+  ]
+}
