@@ -7,12 +7,12 @@
     "test": "test"
   },
   "scripts": {
-    "unit-test": "mocha --config ./configs/.mocharc.json",
-    "coverage": "c8 --reports-dir=reports/coverage npm run unit-test",
+    "unit-test": "mocha --config ./src/configs/.mocharc.json",
+    "coverage": "c8 --reports-dir=src/reports/coverage npm run unit-test",
     "lint": "eslint ./ --fix",
-    "ui-test": "wdio run ./configs/wdio.conf.js",
-    "report": "allure serve allure-results",
-    "report:generate": "allure generate allure-results --clean -o allure-report"
+    "ui-test": "wdio run ./src/configs/wdio.conf.js",
+    "report": "allure serve src/reports/allure-results",
+    "report:generate": "allure generate src/reports/allure-results --clean -o allure-report"
   },
   "repository": {
     "type": "git",
