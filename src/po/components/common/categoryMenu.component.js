@@ -15,7 +15,7 @@ class CategoryMenuComponent {
   async clickCategory(categoryName) {
     const categoryElem = await $(
       '//section[@id="categorymenu"]' +
-        '//ul[contains(@class, "categorymenu")]' +
+'//ul[contains(@class, "categorymenu")]' +
         `/li/a[contains(text(), "${categoryName}")]`,
     );
     await categoryElem.click();
