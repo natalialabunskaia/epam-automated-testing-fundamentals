@@ -24,6 +24,12 @@
         "code": 100,
         "ignoreComments": true
       }
+    ],
+    "import/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": true
+      }
     ]
   },
   "globals": {

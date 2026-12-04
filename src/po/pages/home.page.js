@@ -23,14 +23,16 @@ class HomePage extends BasePage {
     return this.productListFeatured[0];
   }
 
+  get firstProductLink() {
+    return this.firstProductElem.$('.//a[@class="prdocutname"]');
+  }
+
   async getFirstProductName() {
-    return this.firstProductElem
-      .$('.//a[@class="prdocutname"]')
-      .getAttribute('title');
+    return this.firstProductLink.getAttribute('title');
   }
 
   async clickFirstProductElem() {
-    await this.firstProductElem.click();
+    await this.firstProductLink.click();
   }
 
   async clickFirstProductAddToCartBtn() {

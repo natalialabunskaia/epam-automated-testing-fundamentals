@@ -22,7 +22,7 @@ exports.config = {
   // The path of the spec files will be resolved relative from the directory of
   // of the config file unless it's absolute.
   //
-  specs: ['../tests/specs/*.spec.js'],
+  specs: ['../tests/features/**/*.feature'],
   // Patterns to exclude.
   exclude: [
     // 'path/to/excluded/files'
@@ -52,9 +52,15 @@ exports.config = {
   capabilities: [
     {
       browserName: 'chrome',
+      'goog:chromeOptions': {
+        args: ['--headless', '--window-size=1920,1080'],
+      },
     },
     {
       browserName: 'firefox',
+      'moz:firefoxOptions': {
+        args: ['-headless'],
+      },
     },
   ],
 
@@ -118,7 +124,7 @@ exports.config = {
   //
   // Make sure you have the wdio adapter package for the specific framework installed
   // before running any tests.
-  framework: 'mocha',
+  framework: 'cucumber',
 
   //
   // The number of times to retry the entire specfile when it fails as a whole
@@ -147,8 +153,8 @@ exports.config = {
 
   // Options to be passed to Mocha.
   // See the full list at http://mochajs.org/
-  mochaOpts: {
-    ui: 'bdd',
+  cucumberOpts: {
+    require: ['./src/tests/step-definitions/**/*.js'],
     timeout: 60000,
   },
 
@@ -204,8 +210,9 @@ exports.config = {
    * @param {Array.<String>} specs        List of spec file paths that are to be run
    * @param {object}         browser      instance of created browser/device session
    */
-  // before: function (capabilities, specs) {
-  // },
+  before: async () => {
+    await browser.setWindowSize(1920, 1080);
+  },
   /**
    * Runs before a WebdriverIO command gets executed.
    * @param {string} commandName hook command name
@@ -246,16 +253,20 @@ exports.config = {
    * @param {boolean} result.passed    true if test has passed, otherwise false
    * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
    */
-  afterTest: async (test, context, result) => {
+  afterStep: async (step, scenario, result) => {
     if (result.error) {
-      const date = new Date().toLocaleTimeString().replace(/:/g, '-');
-      const filename = `${date}_${browser.capabilities.browserName}_${test.title}.png`;
+      const date = new Date().toISOString().replace(/[:.]/g, '-');
+      const stepName = step.text.replace(/[<>:"/\\|?*]/g, '');
+      const { browserName } = browser.capabilities;
+      const filename = `${date}_${browserName}_${stepName}.png`;
       const dirPath = './src/reports/screenshots/';
+
       if (!existsSync(dirPath)) {
         mkdirSync(dirPath, {
           recursive: true,
         });
       }
+
       await browser.saveScreenshot(dirPath + filename);
     }
   },
